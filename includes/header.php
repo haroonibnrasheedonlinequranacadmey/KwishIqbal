@@ -9,7 +9,11 @@ $metaDescription = $metaDescription ?? 'Kawish Iqbal — Full Stack Web Develope
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle) ?></title>
-  <meta name="description" content="<?= e($metaDescription) ?>">\n  <meta property="og:title" content="<?= e($pageTitle) ?>">\n  <meta property="og:description" content="<?= e($metaDescription) ?>">\n  <meta property="og:type" content="website">\n  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="<?= e($metaDescription) ?>">
+  <meta property="og:title" content="<?= e($pageTitle) ?>">
+  <meta property="og:description" content="<?= e($metaDescription) ?>">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#102b50">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ki-theme')||'light'}catch(e){}</script>
