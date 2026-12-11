@@ -28,6 +28,7 @@ final class SupabaseClient
 
     public function request(string $method, string $resource, ?array $payload = null, array $query = []): array
     {
+        if (strtoupper($method) === 'GET' && $payload !== null && $query === []) { $query = $payload; $payload = null; }
         $resource = ltrim($resource, '/');
         if (!preg_match('/^[a-zA-Z0-9_.,()=*]+$/', $resource)) {
             throw new InvalidArgumentException('Invalid Supabase resource path.');
