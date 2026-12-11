@@ -16,15 +16,17 @@
  $('projects').innerHTML=currentProjects.length?currentProjects.map(p=>card(p.title,p.description,(p.status||'requested')+' · '+p.progress+'% complete'+(p.due_date?' · Due '+p.due_date:''),'<div style="height:6px;background:#17375f;border-radius:9px;margin-top:10px;overflow:hidden"><div style="height:100%;width:'+Math.max(0,Math.min(100,Number(p.progress)||0))+'%;background:linear-gradient(90deg,#08bfe8,#176dff)"></div></div>')).join(''):empty;
  const safeList=async(table,columns,filter,target)=>{try{return await list(table,columns,filter);}catch(err){$(target).textContent='Could not load this section: '+(err.message||'Please refresh.');return[];}};
  const projectIds=currentProjects.map(p=>p.id), projectFilter=ids=>q=>q.in('project_id',ids.length?ids:['00000000-0000-0000-0000-000000000000']);
- const [proposals,invoices,files,revisions,tickets]=await Promise.all([
+ const [proposals,invoices,files,revisions,tickets,payments]=await Promise.all([
  safeList('proposal_records','id,title,summary,amount,currency,status,expires_at',q=>q.eq('client_id',user.id).order('created_at',{ascending:false}),'proposals'),
  safeList('invoices','id,project_id,invoice_number,amount,currency,status,issued_at,due_at,notes',q=>q.in('project_id',projectIds.length?projectIds:['00000000-0000-0000-0000-000000000000']).order('issued_at',{ascending:false}),'invoices'),
  safeList('uploaded_files','id,project_id,file_name,bucket_id,object_path,content_type,size_bytes,created_at',q=>q.eq('is_client_visible',true).order('created_at',{ascending:false}),'files'),
- safeList('project_revisions','id,project_id,title,details,status,admin_response,due_date,created_at',projectFilter(projectIds).order('created_at',{ascending:false}),'revisions'),
- safeList('support_tickets','id,project_id,subject,message,status,priority,created_at',q=>q.eq('client_id',user.id).order('created_at',{ascending:false}),'tickets')
+ safeList('project_revisions','id,project_id,title,details,status,admin_response,due_date,created_at',q=>q.in('project_id',projectIds.length?projectIds:['00000000-0000-0000-0000-000000000000']).order('created_at',{ascending:false}),'revisions'),
+ safeList('support_tickets','id,project_id,subject,message,status,priority,created_at',q=>q.eq('client_id',user.id).order('created_at',{ascending:false}),'tickets'),
+ safeList('payments','id,invoice_id,amount,currency,payment_method,transaction_reference,status,paid_at,created_at',q=>q.order('created_at',{ascending:false}),'clientPayments')
  ]);
  $('proposalCount').textContent=proposals.filter(x=>['sent'].includes(x.status)).length;$('proposals').innerHTML=proposals.length?proposals.map(x=>card(x.title,x.summary,(x.currency||'PKR')+' '+Number(x.amount).toLocaleString()+' · '+x.status)).join(''):empty;
  $('invoiceCount').textContent=invoices.filter(x=>['unpaid','partially_paid'].includes(x.status)).length;$('invoices').innerHTML=invoices.length?invoices.map(x=>card('Invoice '+x.invoice_number,x.notes,(x.currency||'PKR')+' '+Number(x.amount).toLocaleString()+' · '+x.status+' · Issued '+x.issued_at+(x.due_at?' · Due '+x.due_at:''),'<p class="pay-note">Payment instructions and online checkout will be shown here when available. You can also contact support.</p>')).join(''):empty;
+ $('clientPayments').innerHTML=payments.length?payments.map(x=>card((x.currency||'PKR')+' '+Number(x.amount).toLocaleString(),x.payment_method||'Payment',x.status+' · '+(x.transaction_reference||'No reference')+(x.paid_at?' · '+new Date(x.paid_at).toLocaleDateString():''))).join(''):empty;
  $('files').innerHTML=files.length?files.map(x=>card(x.file_name,x.content_type||'Shared project file',x.created_at,'<p><button class="outline small" data-file="'+escapeHtml(x.id)+'">Open file</button></p>')).join(''):empty;
  $('revisions').innerHTML=revisions.length?revisions.map(x=>card(x.title,x.details,(x.status||'requested')+(x.due_date?' · Due '+x.due_date:'')+(x.admin_response?' · Reply: '+x.admin_response:''))).join(''):empty;
  $('tickets').innerHTML=tickets.length?tickets.map(x=>card(x.subject,x.message,x.status+' · '+x.priority+' · '+x.created_at)).join(''):empty;
