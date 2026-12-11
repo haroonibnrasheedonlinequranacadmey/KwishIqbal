@@ -18,7 +18,7 @@ A PHP 8+ portfolio and client-management application for **Kawish Iqbal**. The o
 - Admin CRM for inquiries, client records, project approvals/status, milestones/tasks, messages, invoices and payment verification.
 - Portfolio, services, skills, testimonials, blog and site-settings management.
 - Printable invoices (browser Print / Save as PDF).
-- Supabase RLS and Storage policies, additive migrations and security documentation.
+- In-app notification triggers for new inquiries, project requests, messages and revisions.\n- Supabase RLS and Storage policies, additive migrations and security documentation.
 
 ## Important architecture
 - PHP pages require PHP-capable hosting. GitHub Pages cannot execute PHP.
