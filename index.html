@@ -20,6 +20,15 @@ section{position:relative}.section{padding:100px 0}.section.alt{background:linea
 @media(max-width:900px) and (min-width:721px){.hero{min-height:640px;padding-top:55px;padding-bottom:48px}.hero:before{background-position:right 0 center;background-size:auto 86%}.hero-copy{max-width:62%}.hero h1{font-size:clamp(46px,6vw,66px)}}
 @media(max-width:900px) and (min-width:721px){.hero:before{background-position:right 0 center;background-size:auto 86%}.hero-copy{max-width:62%}}
 @media(max-width:720px){.about-copy{min-height:610px;padding:26px 22px;background-image:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 46%,color-mix(in srgb,var(--bg) 20%,transparent) 100%),url("assets/images/kawish-about-office.jpg");background-position:center,right bottom;background-size:cover,auto 62%;background-repeat:no-repeat}.light .about-copy{background-image:linear-gradient(180deg,rgba(243,247,255,.99) 0%,rgba(243,247,255,.88) 46%,rgba(243,247,255,.1) 100%),url("assets/images/kawish-about-office.jpg")}}.wrap{width:min(100% - 32px,560px)}.nav{height:70px}.menu-btn{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:transparent;color:var(--text)}.links{display:none;position:absolute;top:70px;left:16px;right:16px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.links.open{display:flex}.links a{padding:12px}.hero{width:100%;min-height:790px;padding:38px 20px 38px;background:#06152e}.hero:before{inset:0;width:100%;height:100%;background:url("assets/images/Neon%20Blue%20Tech%20Studio%20Portrait.png") right 2% top/auto 360px no-repeat;mask-image:linear-gradient(90deg,transparent 0%,#000 34%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%,#000 100%)}.hero-copy{max-width:100%;padding:310px 0 0}.hero h1{font-size:clamp(44px,13vw,66px)}.hero-photo{display:none}.section{padding:72px 0}.about-grid,.contact-grid{grid-template-columns:1fr;gap:25px}.skill-grid{grid-template-columns:1fr 1fr}.project-grid,.service-grid{grid-template-columns:1fr}.project-info p{min-height:0}}
+@media(max-width:720px){
+.hero.wrap{width:100%;max-width:none;margin:0;padding:38px 20px 38px;min-height:0;overflow:hidden;background:#06152e}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0 0 auto 0;width:100%;height:min(150vw,600px);background-image:url("assets/images/Neon%20Blue%20Tech%20Studio%20Portrait.png");background-repeat:no-repeat;background-position:center top;background-size:100% auto;mask-image:none;-webkit-mask-image:none;opacity:1}
+.hero:after{display:none}
+.hero-copy{max-width:100%;padding: min(150vw,600px) 0 0;position:relative;z-index:2}
+.hero-copy .eyebrow{margin-top:8px}
+.hero h1{font-size:clamp(44px,13vw,66px)}
+.hero-photo{display:none}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
