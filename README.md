@@ -27,8 +27,8 @@ GitHub Pages cannot execute PHP. Use PHP-capable hosting with HTTPS.
 - Project ref: qznevktcjksxjgahafro
 - Region: ap-south-1
 - Existing core tables were preserved.
-- Additive migration 20261211143151_add_client_platform_support_tables added eleven supporting tables.
-- Additive migration 202612111432xx_tighten_client_project_and_file_insert_policies tightened client project creation and uploaded file metadata ownership checks.
+- Migration 20261211143151_add_client_platform_support_tables added eleven supporting tables.
+- Migration 20261211143345_tighten_client_project_and_file_insert_policies hardened client project creation and uploaded-file metadata ownership checks.
 
 ## Legacy MySQL setup
 1. Create a MySQL database and user on the PHP host.
