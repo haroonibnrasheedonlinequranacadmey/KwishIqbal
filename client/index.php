@@ -14,7 +14,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     }catch(Throwable $e){$error=$e->getMessage();}
 }
 $projects=$db->request('GET','client_projects',['select'=>'id,title,description,status,progress,due_date,created_at','client_id'=>'eq.'.$user['id'],'order'=>'created_at.desc']);
-$services=$db->request('GET','services',['select'=>'id,title','is_published'=>'eq.true','order'=>'display_order.asc']);
+$services=(new SupabaseClient())->request('GET','services',['select'=>'id,title','is_published'=>'eq.true','order'=>'display_order.asc']);
 $notifications=$db->request('GET','notifications',['select'=>'id,title,body,created_at,read_at','user_id'=>'eq.'.$user['id'],'order'=>'created_at.desc','limit'=>'5']);
 portal_layout_start('Client Dashboard');
 ?>
