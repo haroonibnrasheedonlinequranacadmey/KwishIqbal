@@ -64,6 +64,7 @@
    .on('postgres_changes',{event:'*',schema:'public',table:'support_tickets'},()=>{loadSupportInbox();})
    .on('postgres_changes',{event:'*',schema:'public',table:'project_messages'},()=>{refreshProjectUnread();})
    .subscribe();
+  window.setInterval(()=>{loadInquiries();loadSupportInbox();refreshProjectUnread();},30000);
  }
  function openAdminPage(page){
   activeAdminPage=page;if(page==='messages'){unreadProjectMessageCount=0;if(adminMessageSeenKey)localStorage.setItem(adminMessageSeenKey,new Date().toISOString());refreshMessageBadge();}
