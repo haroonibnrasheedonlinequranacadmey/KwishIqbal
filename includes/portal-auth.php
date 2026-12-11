@@ -90,6 +90,11 @@ function portal_require_admin(): array {
     return $user;
 }
 
+function portal_log_admin_action(array $user,string $action,?string $entityType=null,?string $entityId=null,array $details=[]):void {
+    try { portal_db()->request('POST','activity_logs',['actor_id'=>$user['id'],'action'=>mb_substr($action,0,120),'entity_type'=>$entityType,'entity_id'=>$entityId,'details'=>$details]); }
+    catch (Throwable $e) { error_log('Admin activity log failed: '.$e->getMessage()); }
+}
+
 function portal_csrf_field(): string { return '<input type="hidden" name="csrf_token" value="'.e(csrf_token()).'">'; }
 
 
