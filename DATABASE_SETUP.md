@@ -19,7 +19,7 @@ The original core tables were inspected and retained. No duplicate core tables w
 9. `20261211144624_add_portfolio_skills_and_content_metadata`
 10. `20261211144831_profile_contact_and_auth_trigger`
 11. `20261211144939_consolidate_rls_read_and_write_policies`
-12. `20261211145021_consolidate_billing_and_project_rls`
+12. `20261211145021_consolidate_billing_and_project_rls`\n13. `20261211145322_notification_triggers`
 
 SQL source files are under `database/supabase/`. All changes were additive or policy/index refinements; no tables or customer records were dropped.
 
