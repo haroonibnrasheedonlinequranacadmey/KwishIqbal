@@ -41,7 +41,43 @@ section{position:relative}.section{padding:100px 0}.section.alt{background:linea
 }
 .project-actions{display:flex;flex-wrap:wrap;gap:16px}.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.process-card,.testimonial-note,.contact-form{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:24px;box-shadow:var(--shadow)}.process-card>span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(120deg,var(--blue),var(--cyan));color:#04152e;font-weight:900}.process-card h3,.testimonial-note h3{margin:16px 0 8px}.process-card p,.testimonial-note p{color:var(--muted);margin-bottom:0}.testimonial-note{display:flex;gap:22px;align-items:flex-start;max-width:850px;margin:auto}.testimonial-mark{font:800 68px/1 Georgia;color:var(--cyan)}.contact-form{display:grid;gap:10px}.contact-form label{font-size:13px;font-weight:700}.contact-form input,.contact-form textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:13px 14px;outline:none}.contact-form input:focus,.contact-form textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #19d7f422}.contact-form textarea{resize:vertical}.form-note{font-size:11px;color:var(--muted);margin:2px 0 0}.contact-direct{display:grid;gap:10px;margin-top:24px;color:var(--muted);font-weight:700;font-size:14px}.contact-direct a:hover{color:var(--cyan)}.footer-inner a{color:inherit}.footer-inner a:hover{color:var(--cyan)}@media(max-width:900px){.process-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.process-grid{grid-template-columns:1fr}.testimonial-note{padding:20px}.nav-actions .btn{display:none}}
 .project-filter-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:-18px 0 28px}.project-filter{border:1px solid var(--line);border-radius:30px;padding:9px 15px;background:var(--panel);color:var(--muted);font-weight:700;font-size:12px;cursor:pointer}.project-filter.active,.project-filter:hover{background:linear-gradient(110deg,var(--blue),#0bbde8);color:#fff;border-color:transparent}.project[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-\n.account-nav-link{border:1px solid var(--cyan);color:var(--text)!important;background:rgba(25,215,244,.08)}.admin-nav-link{background:linear-gradient(110deg,var(--blue),#0bbde8);color:#fff!important;box-shadow:0 8px 24px #1685ff33}.links .account-nav-link:hover,.links .admin-nav-link:hover{color:#fff!important;filter:brightness(1.08)}@media(max-width:720px){.links{max-height:80vh;overflow-y:auto}.links .account-nav-link,.links .admin-nav-link{text-align:center;margin-top:4px}}\n</style>
+\n.account-nav-link{border:1px solid var(--cyan);color:var(--text)!important;background:rgba(25,215,244,.08)}.admin-nav-link{background:linear-gradient(110deg,var(--blue),#0bbde8);color:#fff!important;box-shadow:0 8px 24px #1685ff33}.links .account-nav-link:hover,.links .admin-nav-link:hover{color:#fff!important;filter:brightness(1.08)}@media(max-width:720px){.links{max-height:80vh;overflow-y:auto}.links .account-nav-link,.links .admin-nav-link{text-align:center;margin-top:4px}}\n
+/* Refined desktop navigation: balanced spacing, single-line account actions */
+.topbar .wrap.nav{width:min(1440px,calc(100% - 48px));gap:clamp(8px,1vw,16px)}
+.topbar .brand{flex:0 0 auto;font-size:20px;gap:10px}
+.topbar .brand-mark{width:42px;height:42px;font-size:22px}
+.topbar .links{flex:1 1 auto;min-width:0;justify-content:center;gap:2px;flex-wrap:nowrap}
+.topbar .links a{padding:9px clamp(7px,.65vw,11px);font-size:11px;white-space:nowrap;line-height:1.25}
+.topbar .links .account-nav-link{border-radius:12px;padding:9px 11px;font-size:10px;text-align:center}
+.topbar .links .admin-nav-link{border-radius:28px;padding:10px 13px;font-size:11px;white-space:nowrap}
+.topbar .nav-actions{flex:0 0 auto;gap:8px}
+.topbar .nav-actions button{padding:9px 11px;white-space:nowrap}
+.topbar .nav-actions .btn{padding:11px 15px;white-space:nowrap}
+@media(min-width:981px) and (max-width:1250px){
+ .topbar .wrap.nav{width:calc(100% - 28px);gap:7px}
+ .topbar .brand{font-size:17px;gap:7px}
+ .topbar .brand-mark{width:38px;height:38px}
+ .topbar .links a{padding:8px 6px;font-size:10px}
+ .topbar .links .account-nav-link{font-size:9px;padding:8px 7px}
+ .topbar .links .admin-nav-link{font-size:10px;padding:9px 10px}
+ .topbar .nav-actions{gap:5px}
+ .topbar .nav-actions button{padding:8px}
+ .topbar .nav-actions .btn{padding:9px 10px;font-size:11px}
+}
+@media(min-width:721px) and (max-width:980px){
+ .topbar .nav{height:auto;min-height:76px;flex-wrap:wrap;padding:12px 0}
+ .topbar .links{order:3;flex:1 0 100%;justify-content:center;flex-wrap:wrap}
+ .topbar .links a{padding:8px 10px}
+ .topbar .nav-actions{display:flex}
+}
+@media(max-width:720px){
+ .topbar .wrap.nav{width:calc(100% - 32px)}
+ .topbar .links{align-items:stretch;gap:5px}
+ .topbar .links a{white-space:normal;text-align:left}
+ .topbar .links .account-nav-link,.topbar .links .admin-nav-link{text-align:center}
+}
+
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Kawish Iqbal","jobTitle":"Full Stack Web Developer","url":"https://haroonibnrasheedonlinequranacadmey.github.io/KwishIqbal/","email":"mailto:kawishiqbal24@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rawalpindi","addressCountry":"PK"},"sameAs":["https://github.com/haroonibnrasheedonlinequranacadmey"],"knowsAbout":["Web Development","Responsive Web Design","Frontend Development","Backend Development","Web Applications","UI/UX Design"]}</script>
 <style>.hp-field{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}.form-note.success{color:#0a9b74}.form-note.error{color:#d04b58}#contactSubmit:disabled{opacity:.65;cursor:wait}</style>
