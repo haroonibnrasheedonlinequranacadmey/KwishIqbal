@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/supabase-client.php';
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirect($returnTo);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirect('index.php#contact');
 $returnTo = (($_POST['return_to'] ?? '') === 'contact.php') ? 'contact.php' : 'index.php#contact';
 verify_csrf();
 if (!empty($_POST['website'])) {
