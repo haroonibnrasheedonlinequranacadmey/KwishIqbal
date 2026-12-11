@@ -8,7 +8,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  }else{
   $id=(string)($_POST['id']??'');$status=(string)($_POST['status']??'');$priority=(string)($_POST['priority']??'normal');$notes=trim((string)($_POST['admin_notes']??''));$allowed=['new','in_progress','replied','closed','spam'];
   if(!in_array($status,$allowed,true)||!in_array($priority,['low','normal','high','urgent'],true))$error='Invalid inquiry status or priority.';
-  else try{$db->request('PATCH','inquiries',['status'=>$status,'priority'=>$priority,'admin_notes'=>mb_substr($notes,0,5000)],['id'=>'eq.'.$id]);$success='Inquiry updated.';}catch(Throwable $e){$error=$e->getMessage();}
+  else try{$db->request('PATCH','inquiries',['status'=>$status,'priority'=>$priority,'admin_notes'=>mb_substr($notes,0,5000)],['id'=>'eq.'.$id]);portal_log_admin_action($user,'inquiry_updated','inquiry',$id,['status'=>$status,'priority'=>$priority]);$success='Inquiry updated.';}catch(Throwable $e){$error=$e->getMessage();}
  }
 }
 $items=$db->request('GET','inquiries',['select'=>'id,name,email,phone,subject,message,status,priority,admin_notes,service_required,budget_range,preferred_contact,converted_client_id,converted_project_id,created_at','order'=>'created_at.desc','limit'=>'500']);
