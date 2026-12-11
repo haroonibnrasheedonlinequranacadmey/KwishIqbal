@@ -61,7 +61,7 @@ kawish-iqbal-portfolio/
 ## Current GitHub Pages version
 
 The public GitHub Pages site is the static `index.html` version. It now includes:
-- Home, About, Skills, Projects, Services, working process, client-feedback policy and Contact sections.
+- Home, About, Services, Projects, Skills, Work Process, Pricing package overview, genuine-review policy, FAQ and Contact sections. Pricing cards use custom quotes until Kawish confirms public package rates.
 - Separate Resume, Case Studies, Blog and Privacy Policy pages.
 - A print-friendly CV page (use the browser's Print → Save as PDF option).
 - A live Supabase contact form that saves visitor enquiries (name, email, phone, WhatsApp, optional project, requested service, preferred contact method and message) to the private admin inbox.
