@@ -119,6 +119,24 @@ section{position:relative}.section{padding:100px 0}.section.alt{background:linea
  .topbar .links{grid-column:1 / -1;grid-row:2;justify-content:center}
 }
 
+
+/* Two-row desktop header: logo/actions above, page links below. */
+@media(min-width:981px){
+ .topbar .wrap.nav{display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:auto auto;align-items:center;column-gap:20px;row-gap:8px;height:auto;min-height:112px;padding:12px 0 10px}
+ .topbar .brand{grid-column:1;grid-row:1;justify-self:start;white-space:nowrap}
+ .topbar .nav-actions{grid-column:2;grid-row:1;display:flex;justify-self:end;align-items:center}
+ .topbar .links{grid-column:1/-1;grid-row:2;display:flex;width:100%;min-width:0;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 8px;padding-top:7px;border-top:1px solid var(--line)}
+ .topbar .links a{padding:8px 10px;font-size:11px;line-height:1.25;white-space:nowrap}
+ .topbar .links .account-nav-link,.topbar .links .admin-nav-link{order:-1;border-radius:22px;padding:8px 12px;font-size:10px}
+ .topbar .links .admin-nav-link{margin-right:10px}
+}
+@media(min-width:721px) and (max-width:980px){
+ .topbar .nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0}
+ .topbar .brand{order:0}.topbar .nav-actions{order:1;margin-left:auto;display:flex}
+ .topbar .links{order:2;flex:1 0 100%;display:flex;flex-wrap:wrap;justify-content:center;gap:5px 8px;padding-top:8px;border-top:1px solid var(--line)}
+ .topbar .links .account-nav-link,.topbar .links .admin-nav-link{order:-1}
+}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Kawish Iqbal","jobTitle":"Full Stack Web Developer","url":"https://haroonibnrasheedonlinequranacadmey.github.io/KwishIqbal/","email":"mailto:kawishiqbal24@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rawalpindi","addressCountry":"PK"},"sameAs":["https://github.com/haroonibnrasheedonlinequranacadmey"],"knowsAbout":["Web Development","Responsive Web Design","Frontend Development","Backend Development","Web Applications","UI/UX Design","E-commerce Websites","Admin Dashboards","Client Portals"]}</script>
