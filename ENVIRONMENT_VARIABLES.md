@@ -1,11 +1,16 @@
 # Environment variables
 
-Set these in the PHP hosting control panel or secret manager. Do not commit them.
+Set these values in the PHP hosting control panel or secret manager. Do not commit them.
 
 | Variable | Purpose | Required |
 |---|---|---|
-| SUPABASE_URL | Existing project API URL: https://qznevktcjksxjgahafro.supabase.co | Supabase integration |
-| SUPABASE_PUBLISHABLE_KEY | Supabase publishable key; never use a service-role key here | Supabase integration |
-| DB_HOST, DB_NAME, DB_USER, DB_PASS | Legacy MySQL PDO connection used by current PHP pages | Only while legacy MySQL pages remain active |
+| `SUPABASE_URL` | `https://qznevktcjksxjgahafro.supabase.co` | Supabase integration |
+| `SUPABASE_PUBLISHABLE_KEY` | Existing project's publishable key | Supabase integration |
+| `SITE_URL` | Exact production HTTPS base URL, no trailing slash | Auth reset redirect and canonical app URLs |
+| `DB_HOST` | Legacy MySQL host | While legacy PHP/MySQL pages remain active |
+| `DB_NAME` | Legacy MySQL database name | While legacy PHP/MySQL pages remain active |
+| `DB_USER` | Legacy MySQL database user | While legacy PHP/MySQL pages remain active |
+| `DB_PASS` | Legacy MySQL database password | While legacy PHP/MySQL pages remain active |
+| `LEGACY_ADMIN_SETUP_TOKEN` | Temporary random token for the old MySQL admin setup script | Only during one-time legacy admin initialization |
 
-Never store a user's password, Supabase service-role key, SMTP password or payment gateway secret in source code. A publishable key alone does not bypass RLS. Authenticated requests must use the current user's access token.
+Use the publishable key only in server-side API calls or public client configuration; RLS must remain enabled. Never place a service-role/secret key, SMTP password or payment gateway secret in source code. SMTP/provider secrets belong in Supabase Auth settings or a hosting secret manager.
