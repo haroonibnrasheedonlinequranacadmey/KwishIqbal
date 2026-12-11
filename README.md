@@ -73,3 +73,6 @@ The public GitHub Pages site is the static `index.html` version. It now includes
 - The public portfolio does not publish invented client reviews, ratings, employment dates, certificates or measured project outcomes. Add those only after Kawish verifies them.
 - The Resume page contains only currently available profile details. Add exact qualification, dates, employment history and certificates before using it as a formal job-application CV.
 - The theme preference is stored locally in the visitor's browser; no analytics service is currently configured.
+
+### Repository security note
+The PHP/MySQL starter files are retained for a future PHP-hosted deployment, but GitHub Pages does not execute PHP. Do not place real database passwords, API keys, or other secrets in this public repository. The PHP source files are not a live admin system on GitHub Pages; robots.txt exclusions are crawler guidance only, not access control.

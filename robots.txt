@@ -1,3 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /setup-admin.php
+Disallow: /contact-submit.php
+Disallow: /index.php
 Sitemap: https://haroonibnrasheedonlinequranacadmey.github.io/KwishIqbal/sitemap.xml
