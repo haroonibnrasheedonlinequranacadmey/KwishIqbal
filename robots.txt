@@ -1,6 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /includes/
-Disallow: /database/
-Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
+Sitemap: https://haroonibnrasheedonlinequranacadmey.github.io/KwishIqbal/sitemap.xml

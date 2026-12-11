@@ -56,3 +56,20 @@ kawish-iqbal-portfolio/
 ├── robots.txt
 └── sitemap.xml
 ```
+
+
+## Current GitHub Pages version
+
+The public GitHub Pages site is the static `index.html` version. It now includes:
+- Home, About, Skills, Projects, Services, working process, client-feedback policy and Contact sections.
+- Separate Resume, Case Studies, Blog and Privacy Policy pages.
+- A print-friendly CV page (use the browser's Print → Save as PDF option).
+- A static contact form that prepares an email draft; visitors must press Send in their own email app.
+- Responsive navigation, light/dark theme preference, social/contact links, SEO metadata, sitemap, robots file and a custom favicon.
+
+### Important deployment notes
+- GitHub Pages does not run PHP, MySQL, `contact-submit.php`, or the `admin/` dashboard. Those files are a separate PHP-hosted version and are not active on the public Pages site.
+- The static contact form does not store messages. A real inbox/dashboard requires PHP hosting or a separately configured form service/backend.
+- The public portfolio does not publish invented client reviews, ratings, employment dates, certificates or measured project outcomes. Add those only after Kawish verifies them.
+- The Resume page contains only currently available profile details. Add exact qualification, dates, employment history and certificates before using it as a formal job-application CV.
+- The theme preference is stored locally in the visitor's browser; no analytics service is currently configured.
