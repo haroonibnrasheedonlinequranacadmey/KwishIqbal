@@ -77,6 +77,48 @@ section{position:relative}.section{padding:100px 0}.section.alt{background:linea
  .topbar .links .account-nav-link,.topbar .links .admin-nav-link{text-align:center}
 }
 
+
+/* Navigation layout correction: keep the brand and action buttons separate,
+   and let the page links wrap cleanly instead of colliding with the logo. */
+@media(min-width:981px){
+ .topbar .wrap.nav{
+   display:grid;
+   grid-template-columns:max-content minmax(0,1fr) max-content;
+   align-items:center;
+   column-gap:clamp(12px,1.4vw,24px);
+   row-gap:8px;
+   min-height:82px;
+   height:auto;
+   padding:10px 0;
+ }
+ .topbar .brand{min-width:145px;white-space:nowrap}
+ .topbar .links{
+   min-width:0;
+   width:100%;
+   display:flex;
+   flex-wrap:wrap;
+   justify-content:center;
+   align-content:center;
+   align-items:center;
+   gap:3px 5px;
+ }
+ .topbar .links a{
+   padding:8px 9px;
+   font-size:11px;
+   line-height:1.2;
+   white-space:nowrap;
+ }
+ .topbar .links .account-nav-link,
+ .topbar .links .admin-nav-link{padding:8px 11px;font-size:10px}
+ .topbar .nav-actions{display:flex;align-items:center;gap:7px}
+ .topbar .nav-actions .btn{padding:10px 13px}
+}
+@media(min-width:981px) and (max-width:1150px){
+ .topbar .wrap.nav{grid-template-columns:max-content minmax(0,1fr);column-gap:12px}
+ .topbar .nav-actions{grid-column:2;justify-content:flex-end}
+ .topbar .links{grid-column:1 / -1;grid-row:2;justify-content:center}
+}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Kawish Iqbal","jobTitle":"Full Stack Web Developer","url":"https://haroonibnrasheedonlinequranacadmey.github.io/KwishIqbal/","email":"mailto:kawishiqbal24@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rawalpindi","addressCountry":"PK"},"sameAs":["https://github.com/haroonibnrasheedonlinequranacadmey"],"knowsAbout":["Web Development","Responsive Web Design","Frontend Development","Backend Development","Web Applications","UI/UX Design","E-commerce Websites","Admin Dashboards","Client Portals"]}</script>
