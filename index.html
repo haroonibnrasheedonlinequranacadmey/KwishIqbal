@@ -137,6 +137,30 @@ section{position:relative}.section{padding:100px 0}.section.alt{background:linea
  .topbar .links .account-nav-link,.topbar .links .admin-nav-link{order:-1}
 }
 
+
+/* Header hierarchy: identity and portal access above; only page sections below. */
+@media(min-width:981px){
+ .topbar .wrap.nav{grid-template-columns:max-content max-content minmax(0,1fr) max-content;grid-template-rows:auto auto;column-gap:16px;row-gap:8px;min-height:112px}
+ .topbar .brand{grid-column:1;grid-row:1}
+ .topbar .account-actions{grid-column:2;grid-row:1;display:flex;align-items:center;gap:8px}
+ .topbar .account-actions a{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:28px;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid var(--cyan);background:linear-gradient(110deg,var(--blue),#0bbde8);color:#fff;box-shadow:0 8px 24px #1685ff44}
+ .topbar .account-actions .admin-nav-link{background:linear-gradient(110deg,#08bfe8,#176dff);border-color:#19d7f4;color:#fff}
+ .topbar .nav-actions{grid-column:4;grid-row:1}
+ .topbar .links{grid-column:1/-1;grid-row:2;justify-content:center}
+ .topbar .links a{order:0}
+}
+@media(min-width:721px) and (max-width:980px){
+ .topbar .nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 0}
+ .topbar .brand{order:0}
+ .topbar .account-actions{order:1;display:flex;gap:7px;align-items:center}
+ .topbar .account-actions a{padding:8px 11px;border-radius:24px;font-size:10px;font-weight:800;background:linear-gradient(110deg,var(--blue),#0bbde8);color:#fff;border:1px solid var(--cyan)}
+ .topbar .nav-actions{order:2;margin-left:auto;display:flex}
+ .topbar .links{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;justify-content:center;gap:5px 8px;padding-top:8px;border-top:1px solid var(--line)}
+}
+@media(max-width:720px){
+ .topbar .account-actions{display:none}
+}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Kawish Iqbal","jobTitle":"Full Stack Web Developer","url":"https://haroonibnrasheedonlinequranacadmey.github.io/KwishIqbal/","email":"mailto:kawishiqbal24@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rawalpindi","addressCountry":"PK"},"sameAs":["https://github.com/haroonibnrasheedonlinequranacadmey"],"knowsAbout":["Web Development","Responsive Web Design","Frontend Development","Backend Development","Web Applications","UI/UX Design","E-commerce Websites","Admin Dashboards","Client Portals"]}</script>
@@ -144,7 +168,7 @@ section{position:relative}.section{padding:100px 0}.section.alt{background:linea
 <style>.hp-field{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}.form-note.success{color:#0a9b74}.form-note.error{color:#d04b58}#contactSubmit:disabled{opacity:.65;cursor:wait}</style>
 <link rel="stylesheet" href="assets/css/contact-widget.css"><link rel="stylesheet" href="assets/css/videos.css"><link rel="stylesheet" href="assets/css/site-footer.css"></head>
 <body>
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">K</span><span>KAWISH<small>IQBAL</small></span></a><nav class="links" id="nav" aria-label="Main navigation"><a class="active" href="#home">⌂ &nbsp;Home</a><a href="#about">About Me</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#process">Work Process</a><a href="#pricing">Pricing</a><a href="blog.html">Blog</a><a href="#testimonials">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Hire Me</a><a href="resume.html">Resume</a><a href="case-studies.html">Case Studies</a><a class="account-nav-link" href="client-portal.html">Client Portal</a><a class="admin-nav-link" href="admin.html">Admin Login</a></nav><div class="nav-actions"><button id="theme" aria-label="Toggle light and dark theme">☼ / ☾</button><a class="btn secondary" href="resume.html">↓ &nbsp;View CV</a></div><button class="menu-btn" id="menu" aria-label="Open navigation">☰</button></div></header>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">K</span><span>KAWISH<small>IQBAL</small></span></a><div class="account-actions"><a class="account-nav-link" href="client-portal.html">Client Portal</a><a class="admin-nav-link" href="admin.html">Admin Login</a></div><nav class="links" id="nav" aria-label="Main navigation"><a class="active" href="#home">⌂ &nbsp;Home</a><a href="#about">About Me</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#process">Work Process</a><a href="#pricing">Pricing</a><a href="blog.html">Blog</a><a href="#testimonials">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Hire Me</a><a href="resume.html">Resume</a><a href="case-studies.html">Case Studies</a></nav><div class="nav-actions"><button id="theme" aria-label="Toggle light and dark theme">☼ / ☾</button><a class="btn secondary" href="resume.html">↓ &nbsp;View CV</a></div><button class="menu-btn" id="menu" aria-label="Open navigation">☰</button></div></header>
 <main>
 <section class="wrap hero" id="home"><div class="hero-copy reveal"><div class="eyebrow"><span class="dot"></span> Hello, I'm Kawish</div><h1>Kawish <span class="gradient">Iqbal</span></h1><p class="role">Full Stack Web Developer <span>& Designer</span></p><p class="lead">I build modern, responsive and reliable digital experiences — from polished websites to useful web applications. I care about clean code, thoughtful design and solutions that work in the real world.</p><div class="actions"><a class="btn primary" href="#projects">View My Projects&nbsp; ↗</a><a class="btn secondary" href="#contact">✉ &nbsp;Hire Me / Contact</a></div><div class="proof"><span><b>Web Development</b><br>Modern & responsive websites</span><span><b>UI / UX</b><br>Clean, user-friendly interfaces</span><span><b>Full Stack</b><br>Frontend & backend solutions</span></div><p class="scroll" style="margin-top:42px">SCROLL TO EXPLORE</p></div><div class="hero-photo reveal"><div class="photo-ring"></div><img src="assets/images/Neon%20Blue%20Tech%20Studio%20Portrait.png" alt="Kawish Iqbal in a navy blue developer studio"><div class="floating-note">Turning ideas<br>into reality ✦</div></div></section>
 <section class="section alt" id="about"><div class="wrap about-grid"><div class="about-card reveal"><div class="eyebrow">01 / ABOUT ME</div><div class="big">K.</div><h3 class="about-title">Building with purpose.</h3><p class="muted">Thoughtful design. Useful technology. Real solutions.</p></div><div class="about-copy reveal"><div class="eyebrow">GET TO KNOW ME</div><h2 class="about-title">Let's build something <span class="gradient">great together.</span></h2><p>I'm Kawish Iqbal, a Full Stack Web Developer with a technical education from Government College of Technology (GCT), Rawalpindi. I work across the web development process — shaping interfaces, building application functionality, connecting data and preparing projects for deployment.</p><p>My project work includes educational platforms, travel websites, business websites and professional service portals. I focus on responsive layouts, maintainable code, clear communication and details that make a product feel complete.</p><div class="facts"><div class="fact"><small>EDUCATION</small><b>GCT Rawalpindi</b></div><div class="fact"><small>FOCUS</small><b>Full Stack Development</b></div><div class="fact"><small>LOCATION</small><b>Rawalpindi, Pakistan</b></div></div></div></div></section>
