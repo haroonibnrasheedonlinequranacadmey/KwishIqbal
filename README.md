@@ -1,58 +1,54 @@
-# Kawish Iqbal — Full Stack Developer Portfolio
+# Kawish Iqbal — Full Stack Developer Portfolio & Client Platform
 
-A responsive, premium white/navy portfolio website built with PHP 8+, MySQL, HTML, CSS and JavaScript. Includes a protected admin panel for managing projects, viewing contact messages, and editing basic site settings.
+A PHP 8+ portfolio and client-management application for **Kawish Iqbal**. The original public site and legacy MySQL admin are preserved. The new client workspace and admin CRM use the existing Supabase project.
 
-## Features
-- Responsive modern portfolio with light/dark theme toggle
-- Home, About, Skills, Projects, Services, Contact, and Privacy sections
-- Project showcase with category filters and live/source links
-- Contact form stored in MySQL
-- Admin login with password hashing, session protection, CSRF tokens and prepared statements
-- Admin dashboard: manage projects, view/delete messages, update site settings
-- SEO meta tags, canonical-friendly URLs, `robots.txt`, `sitemap.xml` starter
-- SQL schema and sample portfolio projects
-- No third-party paid dependencies
+## Existing infrastructure (do not replace)
+- GitHub repository: `haroonibnrasheedonlinequranacadmey/KwishIqbal`
+- Supabase project ref: `qznevktcjksxjgahafro` (ap-south-1)
+- Existing Supabase core tables and Storage buckets were retained.
+- Existing PHP/MySQL project data and routes remain available as a compatibility layer.
 
-## Requirements
-- PHP 8.1+ (PDO MySQL extension enabled)
-- MySQL 5.7+ or MariaDB
-- Apache/cPanel or another PHP-capable host
+## Implemented application areas
+- Responsive public portfolio with Supabase-published projects, services, skills and genuine testimonials, while retaining existing legacy content as fallback.
+- Public blog listing and SEO-aware article pages.
+- Public inquiry form with server validation, honeypot and session rate limit; stores inquiries in Supabase when configured.
+- Supabase Auth client registration, login, logout, email-verification flow and password recovery.
+- Client dashboard, project requests, project tracking, milestones, tasks, revisions, project messages and profile.
+- Private client file uploads and short-lived signed downloads with project ownership checks.
+- Admin CRM for inquiries, client records, project approvals/status, milestones/tasks, messages, invoices and payment verification.
+- Portfolio, services, skills, testimonials, blog and site-settings management.
+- Printable invoices (browser Print / Save as PDF).
+- In-app notification triggers for new inquiries, project requests, messages and revisions.\n- Supabase RLS and Storage policies, additive migrations and security documentation.
 
-> GitHub Pages does not execute PHP or connect to MySQL. Use PHP hosting/cPanel for this version. If you want a free static GitHub Pages version later, the admin/database features must be replaced with a separate backend service.
+## Important architecture
+- PHP pages require PHP-capable hosting. GitHub Pages cannot execute PHP.
+- Existing public portfolio and legacy admin still use PDO/MySQL where configured.
+- Supabase is the source for the new client portal and newly managed published portfolio content.
+- The Supabase PHP helper uses only the publishable key plus the signed-in user's access token. It does not use a service-role key.
+- The old MySQL admin login is separate from the Supabase admin workspace.
 
-## Setup
-1. Upload the project files to your PHP hosting `public_html` folder or a subfolder.
-2. Create a MySQL database and database user in your hosting control panel.
-3. Import `database/schema.sql` using phpMyAdmin.
-4. Open `includes/config.php` and enter your database host, name, username and password.
-5. Visit `https://your-domain.example/setup-admin.php` once to create your first admin account.
-6. Log in at `/admin/login.php`.
-7. **Immediately delete `setup-admin.php` after creating your admin account.**
-8. Update project links, profile links, contact details, and site copy in the admin panel or `includes/site-data.php`.
-9. Enable HTTPS in hosting settings before using the site publicly.
+## Key routes
+- Public site: `/index.php`
+- Blog: `/blog.php`
+- Client login/register: `/client/login.php`, `/client/register.php`
+- Client workspace: `/client/index.php`
+- Supabase admin workspace: `/portal-admin/index.php` (admin role required)
+- Legacy MySQL admin: `/admin/login.php`
 
-## Default content to customize
-- Email: `kawishiqbal24@gmail.com`
-- Phone / WhatsApp: `03470262608`
-- Education: Government College of Technology (GCT), Rawalpindi
-- Experience: 3+ years (as provided)
-- Live projects: Quran Academy, Meeqan Travel & Tours, The Legal Choice Lawyer Portal
+## Documentation
+- `INSTALLATION.md`
+- `DATABASE_SETUP.md`
+- `SUPABASE_SETUP.md`
+- `DEPLOYMENT.md`
+- `SECURITY.md`
+- `ENVIRONMENT_VARIABLES.md`
 
-Only publish experience claims, testimonials, certificates, or client results that you can verify.
+## Owner setup still required
+1. Deploy to PHP 8.1+ hosting with HTTPS.
+2. Set the environment variables listed in `ENVIRONMENT_VARIABLES.md`.
+3. Set the exact production Site URL and redirect allow-list in Supabase Auth.
+4. Configure email delivery in Supabase Auth for verification and password reset.
+5. Register the owner's Supabase account, verify its email, then grant its UUID the admin role using the trusted SQL Editor procedure in `SUPABASE_SETUP.md`.
+6. Test client A/client B data isolation and Storage access on the production host.
 
-## Directory structure
-```text
-kawish-iqbal-portfolio/
-├── admin/
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── images/
-├── database/
-├── includes/
-├── index.php
-├── contact-submit.php
-├── setup-admin.php
-├── robots.txt
-└── sitemap.xml
-```
+No client testimonials, CV, photo, domain, online payment gateway or SMTP provider is invented or assumed. Manual payment references are recorded for administrator verification; online payment processing is not enabled.
