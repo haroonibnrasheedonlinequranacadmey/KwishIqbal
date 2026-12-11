@@ -1,19 +1,46 @@
 # Supabase setup
 
-Use only the existing project qznevktcjksxjgahafro in ap-south-1. Do not create a second project.
+Use only the existing project `qznevktcjksxjgahafro` in `ap-south-1`. Do not create another project.
 
-## Inspected state
-- Project status: ACTIVE_HEALTHY (Postgres 17).
-- Existing core portfolio/client tables are present and have RLS enabled.
-- Existing Storage buckets: portfolio-public (public image assets, 5 MiB limit) and client-files (private documents, 20 MiB limit).
-- Eleven supporting tables and their owner/admin policies were added by the additive migration.
-- The existing new-user trigger assigns the client role by default. It does not grant admin based on user-editable metadata.
+## Current backend
+- Project status was verified as ACTIVE_HEALTHY.
+- Existing core tables were preserved.
+- Supporting CRM, invoice, revision, taxonomy and skills tables were added additively.
+- All inspected public tables have RLS enabled.
+- Existing Storage buckets are retained:
+  - `portfolio-public`: public images, 5 MiB limit.
+  - `client-files`: private documents, 20 MiB limit.
+- Storage policies scope private objects to uploader/project ownership and allow explicitly shared deliverables to the matching project client.
+- Public asset reads are public; writes require an admin role.
 
-## Required dashboard actions
-1. Configure Auth Site URL and exact production redirect URLs.
-2. Configure and test email verification and password reset templates.
-3. Create the first admin only through a trusted dashboard/server-side process that inserts the appropriate public.user_roles row. Never expose service-role credentials to the browser.
-4. Review Storage object policies before enabling client uploads. Private bucket access must validate ownership of the associated project/file path.
-5. Configure SMTP/provider secrets in Supabase or hosting secret storage when ready.
+## Auth signup behavior
+The `handle_new_user()` trigger creates a profile and assigns only the `client` role. It never grants admin based on user metadata.
 
-The PHP Data API helper in includes/supabase-client.php uses a publishable key plus a user access token, and relies on RLS. It intentionally does not support service-role access.
+## First Supabase admin initialization
+1. Deploy the PHP application and set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
+2. Open `/client/register.php` and register the owner's account with the intended owner email.
+3. Verify the email using the Supabase Auth email.
+4. In Supabase Dashboard → SQL Editor, identify the verified owner's UUID:
+   `select id, email from auth.users where lower(email)=lower('OWNER_EMAIL');`
+5. Replace the email with the actual owner email and run this trusted admin-only statement using the UUID returned:
+   `insert into public.user_roles(user_id,role) values ('OWNER_USER_UUID','admin') on conflict do nothing;`
+6. Sign in at `/client/login.php`. Admin accounts are redirected to `/portal-admin/index.php`.
+7. Confirm the owner can access the admin workspace and a normal client cannot.
+
+Never expose a service-role or secret key to the browser or commit it to GitHub. Do not make the first public signup an admin.
+
+## Auth dashboard actions
+- Set the production Site URL.
+- Add the exact production redirect URL for `/client/reset-password.php`.
+- Configure and test email verification and password recovery templates.
+- Configure SMTP or a verified email provider before relying on email delivery.
+
+## Storage
+- Keep `client-files` private.
+- Client upload paths follow `{client_uuid}/{project_uuid}/{random_file_name}`.
+- Admin deliverables may be uploaded to the same project path and are visible to the client only when `uploaded_files.is_client_visible=true`.
+- Downloads are issued as short-lived signed URLs only after RLS-protected metadata lookup.
+- Test client A/client B access before production uploads.
+
+## Payment handling
+The client portal records payment method and transaction reference as a pending record. The administrator verifies or rejects it. No online gateway is configured or represented as active.
