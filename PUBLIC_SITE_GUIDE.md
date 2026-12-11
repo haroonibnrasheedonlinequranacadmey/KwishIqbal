@@ -23,7 +23,7 @@ This is a PHP 8.2+ application. GitHub Pages does not execute PHP. Deploy the re
 
 ## Images and portfolio content
 
-The public pages use optimized remote Unsplash illustrations for section imagery. Replace illustrative portfolio thumbnails with approved original screenshots before representing them as actual project captures. Published project and service records are managed in Supabase.
+The public pages use optimized remote Unsplash illustrations for section imagery. The contact form displays its success or validation feedback on the page from which it was submitted. Replace illustrative portfolio thumbnails with approved original screenshots before representing them as actual project captures. Published project and service records are managed in Supabase.
 
 ## Private areas
 
