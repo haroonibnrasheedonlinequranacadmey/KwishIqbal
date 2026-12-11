@@ -14,7 +14,7 @@ Use only the existing project `qznevktcjksxjgahafro` in `ap-south-1`. Do not cre
 - Public asset reads are public; writes require an admin role.
 
 ## Auth signup behavior
-The `handle_new_user()` trigger creates a profile and assigns only the `client` role. It never grants admin based on user metadata.
+The `handle_new_user()` trigger creates a profile and assigns only the `client` role. It never grants admin based on user metadata. Separate restricted database triggers create in-app notifications for new inquiries, project requests, project messages and revision requests.
 
 ## First Supabase admin initialization
 1. Deploy the PHP application and set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
