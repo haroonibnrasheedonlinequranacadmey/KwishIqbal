@@ -28,7 +28,7 @@ SQL source files are under `database/supabase/`. All changes were additive or po
 
 Existing tables received only missing fields where needed:
 - `inquiries`: service, budget, preferred contact, priority, private notes and conversion references.
-- `uploaded_files`: `is_client_visible`.
+- `uploaded_files`: `is_client_visible`.\n- Secure trigger functions notify admins about new inquiries, client project requests and revision requests, and notify project participants about new messages.
 - `profiles`: email.
 - `portfolio_projects`: featured flag.
 - `blog_posts`: SEO title, meta description and category reference.
