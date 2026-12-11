@@ -100,7 +100,7 @@
  }
  function updateMessageCount(){refreshMessageBadge();}
 
- async function loadDashboard(){setupAdminNavigation();await Promise.all([loadInquiries(),loadProjects(),loadVideos()]);await loadWork();await loadSupportInbox();}
+ async function loadDashboard(){if(!$('adminSectionGrid'))setupAdminNavigation();await Promise.all([loadInquiries(),loadProjects(),loadVideos()]);await loadWork();await loadSupportInbox();}
 
  let projectsCache=[]; async function loadWork(){
   const [clients,services,projects,invoices,payments,proposals,sharedFiles]=await Promise.all([
