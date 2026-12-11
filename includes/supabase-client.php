@@ -40,7 +40,7 @@ final class SupabaseClient
             'Authorization: Bearer ' . ($this->accessToken ?: $this->apiKey),
             'Accept: application/json',
         ];
-        if ($payload !== null) $headers[] = 'Content-Type: application/json';
+        if ($payload !== null) { $headers[] = 'Content-Type: application/json'; $headers[] = 'Prefer: return=representation'; }
         $handle = curl_init($url);
         curl_setopt_array($handle, [
             CURLOPT_CUSTOMREQUEST => strtoupper($method),
