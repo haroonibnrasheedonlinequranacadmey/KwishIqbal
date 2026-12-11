@@ -8,7 +8,7 @@
  $('forgot').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){$('authNotice').textContent='Enter your email address first.';return;}$('forgot').disabled=true;$('authNotice').textContent='Sending password reset email…';try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:'https://haroonibnrasheedonlinequranacadmey.github.io/KwishIqbal/reset-password.html'});if(error)throw error;$('authNotice').textContent='Password reset email sent. Open the link in your inbox to set a new password.';}catch(err){$('authNotice').textContent=err.message||'Could not send reset email.';}finally{$('forgot').disabled=false;}});
  async function checkAccess(){const {data:{user}}=await client.auth.getUser();if(!user){$('authCard').hidden=false;return;}const {data:roles,error}=await client.from('user_roles').select('role').eq('user_id',user.id);if(error)throw error;if(roles?.some(x=>x.role==='admin')){ $('authCard').hidden=true;$('pendingCard').hidden=true;$('dashboard').hidden=false;$('welcome').textContent='Signed in as '+(user.email||'administrator');await loadDashboard();}else{$('authCard').hidden=true;$('dashboard').hidden=true;$('pendingCard').hidden=false;$('pendingEmail').textContent=user.email||'';}}
 
- let newEnquiryCount=0,openTicketCount=0,activeAdminPage='home';
+ let newEnquiryCount=0,openTicketCount=0,unreadProjectMessageCount=0,activeAdminPage='home',adminMessageSeenKey='';
  const adminSections=[
   {id:'messages',title:'Messages & Enquiries',icon:'messages-square',desc:'Website enquiries, project messages and support tickets'},
   {id:'clients',title:'Clients & Projects',icon:'users-round',desc:'Create and manage client projects'},
@@ -58,14 +58,15 @@
   $('refreshProgress').addEventListener('click',()=>loadWork().catch(e=>alert(e.message)));
   openAdminPage('home');
   if(window.lucide?.createIcons)window.lucide.createIcons();
+  client.auth.getUser().then(({data})=>{adminMessageSeenKey='kawish-admin-message-seen:'+data.user.id;if(!localStorage.getItem(adminMessageSeenKey))localStorage.setItem(adminMessageSeenKey,new Date().toISOString());refreshProjectUnread();});
   client.channel('admin-inbox-live')
    .on('postgres_changes',{event:'*',schema:'public',table:'inquiries'},()=>{loadInquiries();})
    .on('postgres_changes',{event:'*',schema:'public',table:'support_tickets'},()=>{loadSupportInbox();})
-   .on('postgres_changes',{event:'*',schema:'public',table:'project_messages'},()=>{loadSupportInbox();refreshMessageBadge();})
+   .on('postgres_changes',{event:'*',schema:'public',table:'project_messages'},()=>{refreshProjectUnread();})
    .subscribe();
  }
  function openAdminPage(page){
-  activeAdminPage=page;
+  activeAdminPage=page;if(page==='messages'){unreadProjectMessageCount=0;if(adminMessageSeenKey)localStorage.setItem(adminMessageSeenKey,new Date().toISOString());refreshMessageBadge();}
   const home=page==='home';
   $('adminSectionGrid').hidden=!home;
   $('adminSectionHeading').hidden=false;
@@ -77,7 +78,7 @@
   if(window.lucide?.createIcons)window.lucide.createIcons();
  }
  function refreshMessageBadge(){
-  const count=newEnquiryCount+openTicketCount,badge=$('adminMessageCount');
+  const count=newEnquiryCount+openTicketCount+unreadProjectMessageCount,badge=$('adminMessageCount');
   if(!badge)return;badge.textContent=count>99?'99+':String(count);badge.hidden=count===0;
   $('adminMessagesButton')?.classList.toggle('has-unread',count>0);
  }
@@ -98,9 +99,10 @@
    controls.append(range,save);card.append(top,track,controls);box.append(card);
   });
  }
+ async function refreshProjectUnread(){try{const {data:{user}}=await client.auth.getUser();if(!user)return;if(!adminMessageSeenKey)adminMessageSeenKey='kawish-admin-message-seen:'+user.id;const since=localStorage.getItem(adminMessageSeenKey)||new Date().toISOString();const {data,error}=await client.from('project_messages').select('sender_id,created_at').gt('created_at',since).neq('sender_id',user.id).limit(100);if(!error)unreadProjectMessageCount=data.length;refreshMessageBadge();}catch(e){refreshMessageBadge();}}
  function updateMessageCount(){refreshMessageBadge();}
 
- async function loadDashboard(){if(!$('adminSectionGrid'))setupAdminNavigation();await Promise.all([loadInquiries(),loadProjects(),loadVideos()]);await loadWork();await loadSupportInbox();}
+ async function loadDashboard(){if(!$('adminSectionGrid'))setupAdminNavigation();await Promise.all([loadInquiries(),loadProjects(),loadVideos()]);await loadWork();await loadSupportInbox();await refreshProjectUnread();}
 
  let projectsCache=[]; async function loadWork(){
   const [clients,services,projects,invoices,payments,proposals,sharedFiles]=await Promise.all([
