@@ -5,15 +5,17 @@ declare(strict_types=1);
  * Set these values for your hosting database.
  * Do not publish this file with real credentials in a public repository.
  */
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'YOUR_DATABASE_NAME');
-define('DB_USER', 'YOUR_DATABASE_USER');
-define('DB_PASS', 'YOUR_DATABASE_PASSWORD');
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_NAME', getenv('DB_NAME') ?: 'YOUR_DATABASE_NAME');
+define('DB_USER', getenv('DB_USER') ?: 'YOUR_DATABASE_USER');
+define('DB_PASS', getenv('DB_PASS') ?: 'YOUR_DATABASE_PASSWORD');
 
-define('SITE_URL', 'http://localhost/kawish-iqbal-portfolio'); // Update for production, no trailing slash
+define('SITE_URL', rtrim((string)(getenv('SITE_URL') ?: 'http://localhost/kawish-iqbal-portfolio'), '/')); // Set the confirmed HTTPS production URL
 define('SITE_NAME', 'Kawish Iqbal | Full Stack Web Developer');
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
     $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
     session_set_cookie_params([
         'httponly' => true,
