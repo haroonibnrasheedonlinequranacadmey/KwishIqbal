@@ -16,7 +16,7 @@
 - Client payment submissions remain pending and are bounded by the unpaid invoice balance.
 - Only admins can change invoice/payment status or project budgets and status.
 - Admin policies use `user_roles`, not user-editable metadata.
-- The Auth signup trigger is not executable by anon/authenticated API roles.
+- The Auth signup and notification trigger functions are not executable by anon/authenticated API roles; they run only through their database triggers.
 
 ## Storage
 - `client-files` is private.
