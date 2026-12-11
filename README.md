@@ -1,58 +1,48 @@
 # Kawish Iqbal — Full Stack Developer Portfolio
 
-A responsive, premium white/navy portfolio website built with PHP 8+, MySQL, HTML, CSS and JavaScript. Includes a protected admin panel for managing projects, viewing contact messages, and editing basic site settings.
+A responsive white/navy portfolio website built with PHP 8+, MySQL, HTML, CSS and JavaScript. Includes the existing protected admin panel for legacy portfolio management.
 
-## Features
-- Responsive modern portfolio with light/dark theme toggle
-- Home, About, Skills, Projects, Services, Contact, and Privacy sections
-- Project showcase with category filters and live/source links
-- Contact form stored in MySQL
-- Admin login with password hashing, session protection, CSRF tokens and prepared statements
-- Admin dashboard: manage projects, view/delete messages, update site settings
-- SEO meta tags, canonical-friendly URLs, `robots.txt`, `sitemap.xml` starter
-- SQL schema and sample portfolio projects
-- No third-party paid dependencies
+## Current features
+- Responsive portfolio and project gallery
+- Contact form and legacy MySQL inbox
+- Existing PHP admin login, project management and settings
+- SEO starter files
+- Supabase PostgreSQL/Auth/Storage foundation for the client platform
+- Server-side Supabase Data API helper (publishable key + user access token; RLS enforced)
 
-## Requirements
-- PHP 8.1+ (PDO MySQL extension enabled)
-- MySQL 5.7+ or MariaDB
-- Apache/cPanel or another PHP-capable host
+## Important architecture note
+The existing public website and legacy admin routes still use PDO/MySQL. The new client platform backend uses the existing Supabase project. The legacy admin login is not a Supabase admin session. Do not enable Supabase-backed portal routes until Supabase Auth session handling and role checks are wired end-to-end.
 
-> GitHub Pages does not execute PHP or connect to MySQL. Use PHP hosting/cPanel for this version. If you want a free static GitHub Pages version later, the admin/database features must be replaced with a separate backend service.
+GitHub Pages cannot execute PHP. Use PHP-capable hosting with HTTPS.
 
-## Setup
-1. Upload the project files to your PHP hosting `public_html` folder or a subfolder.
-2. Create a MySQL database and database user in your hosting control panel.
-3. Import `database/schema.sql` using phpMyAdmin.
-4. Open `includes/config.php` and enter your database host, name, username and password.
-5. Visit `https://your-domain.example/setup-admin.php` once to create your first admin account.
-6. Log in at `/admin/login.php`.
-7. **Immediately delete `setup-admin.php` after creating your admin account.**
-8. Update project links, profile links, contact details, and site copy in the admin panel or `includes/site-data.php`.
-9. Enable HTTPS in hosting settings before using the site publicly.
+## Documentation
+- INSTALLATION.md — runtime and installation
+- DATABASE_SETUP.md — MySQL vs Supabase schemas and applied migrations
+- SUPABASE_SETUP.md — existing Supabase project configuration
+- ENVIRONMENT_VARIABLES.md — hosting secrets
+- SECURITY.md — RLS and security notes
+- DEPLOYMENT.md — deployment procedure
 
-## Default content to customize
-- Email: `kawishiqbal24@gmail.com`
-- Phone / WhatsApp: `03470262608`
-- Education: Government College of Technology (GCT), Rawalpindi
-- Experience: 3+ years (as provided)
-- Live projects: Quran Academy, Meeqan Travel & Tours, The Legal Choice Lawyer Portal
+## Supabase project
+- Project ref: qznevktcjksxjgahafro
+- Region: ap-south-1
+- Existing core tables were preserved.
+- Migration 20261211143151_add_client_platform_support_tables added eleven supporting tables.
+- Migration 20261211143345_tighten_client_project_and_file_insert_policies hardened client project creation and uploaded-file metadata ownership checks.
 
-Only publish experience claims, testimonials, certificates, or client results that you can verify.
+## Legacy MySQL setup
+1. Create a MySQL database and user on the PHP host.
+2. Import database/schema.sql into MySQL only (not PostgreSQL).
+3. Configure includes/config.php using secure host environment values before production use.
+4. Use setup-admin.php only for the legacy MySQL admin and remove it from the server immediately after first setup.
+5. Enable HTTPS.
 
-## Directory structure
-```text
-kawish-iqbal-portfolio/
-├── admin/
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── images/
-├── database/
-├── includes/
-├── index.php
-├── contact-submit.php
-├── setup-admin.php
-├── robots.txt
-└── sitemap.xml
-```
+## Verified profile content
+The current site-data.php contains Kawish Iqbal's supplied profile, skills and contact details. Verify every claim, project attribution, technology, qualification and achievement with the owner before public promotion. No testimonials or client results should be invented.
+
+## Repository layout
+- admin/ — existing legacy PHP admin
+- assets/ — frontend styles, scripts and images
+- database/schema.sql — legacy MySQL schema
+- database/supabase/ — Supabase migration source files
+- includes/ — PHP config, site data and Supabase client helper
